@@ -35,6 +35,7 @@ function tampilTab(nama) {
   if (nama === 'bagi') gambarBagi();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function tambahSesuaiTab() {
   if (tabAktif === 'orang') tambahOrang(); 
         else { tampilTab('struk'); tambahItem(); }
@@ -102,6 +103,7 @@ function tampilkanError(pesan) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function sembunyikanError() { document.getElementById('err').hidden = true; }
+
 function validasiInput() {
   var adaItem = false;
   for (var i = 0; i < items.length; i++) {
@@ -130,12 +132,28 @@ function validasiInput() {
 }
 
 /* ===== FUNGSI PERHITUNGAN ===== */
-function hitungPajak(subtotal, persen) { return subtotal * persen / 100; }
+function hitungPajak(subtotal, persen) { return subtotal * persen / 100; } 
+//menghitung pajak dari subtotal dan persentase pajak yang diberikan, 
+// lalu mengembalikan nilai pajak tersebut.
+
 function hitungService(subtotal, persen) { return subtotal * persen / 100; }
-function bagiSesuaiPesanan(subtotals, subtotalSemua, totalAkhir) {
-  var hasil = [];
-  for (var i = 0; i < subtotals.length; i++) hasil.push(totalAkhir * subtotals[i] / subtotalSemua);
-  return hasil;
+
+function bagiSesuaiPesanan(subtotals, subtotalSemua, totalAkhir) { 
+  //parameter yang dibutuhkan
+
+  var hasil = []; 
+  //membuat array kosong untuk menampung hasil perhitungan
+
+  for (var i = 0; i < subtotals.length; i++) 
+    //melakukan perulangan sebanyak jumlah orang
+
+    hasil.push(totalAkhir * subtotals[i] / subtotalSemua); 
+    //menghitung porsi bayar masing-masing orang berdasarkan 
+    // subtotal mereka dan total akhir, 
+    // lalu menambahkannya ke array hasil
+  
+    return hasil; 
+    //mengembalikan hasil yang sudah dihitung ke program
 }
 
 function hitungSemua() {
