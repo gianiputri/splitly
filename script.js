@@ -105,28 +105,48 @@ function tampilkanError(pesan) {
 function sembunyikanError() { document.getElementById('err').hidden = true; }
 
 function validasiInput() {
-  var adaItem = false;
-  for (var i = 0; i < items.length; i++) {
-    var it = items[i];
-    if (!itemTerisi(it)) continue;
+  var adaItem = false; 
+  //mengecek apakah ada item yang diisi
+
+  for (var i = 0; i < items.length; i++) { 
+    //melakukan perulangan untuk setiap item
+    var it = items[i]; 
+
+    if (!itemTerisi(it)) continue; 
+    //jika item tidak diisi, lanjut ke item berikutnya
     adaItem = true;
-    if (it.nama.trim() === '') return 'Nama item ke-' + (i + 1) + ' belum diisi.';
-    if (!(keAngka(it.qty) > 0)) return 'Jumlah "' + it.nama + '" harus lebih dari 0.';
-    if (it.total === '' || keAngka(it.total) < 0) return 'Total harga "' + it.nama + '" harus berupa angka positif.';
+    if (it.nama.trim() === '') return 'Nama item ke-' + (i + 1) + ' belum diisi.'; 
+    //jika nama item kosong, kembalikan pesan error
+    if (!(keAngka(it.qty) > 0)) return 'Jumlah "' + it.nama + '" harus lebih dari 0.'; 
+    //jika jumlah item tidak lebih dari 0, kembalikan pesan error
+    if (it.total === '' || keAngka(it.total) < 0) return 'Total harga "' + it.nama + '" harus berupa angka positif.'; 
+    //jika total harga item kosong atau negatif, kembalikan pesan error
   }
-  if (!adaItem) return 'Isi minimal satu item dari struk.';
-  if (orang.length < 2) return 'Tambahkan minimal 2 orang untuk patungan.';
-  for (var p = 0; p < orang.length; p++) {
-    if (orang[p].nama.trim() === '') return 'Nama orang ke-' + (p + 1) + ' belum diisi.';
+
+  if (!adaItem) return 'Isi minimal satu item dari struk.'; 
+  //jika tidak ada item yang diisi, kembalikan pesan error
+
+  if (orang.length < 2) return 'Tambahkan minimal 2 orang untuk patungan.'; 
+  //jika jumlah orang kurang dari 2, kembalikan pesan error
+
+  for (var p = 0; p < orang.length; p++) { 
+    if (orang[p].nama.trim() === '') return 'Nama orang ke-' + (p + 1) + ' belum diisi.';  
+    //jika nama orang kosong, kembalikan pesan error
   }
+
   for (var k = 0; k < items.length; k++) {
     if (!itemTerisi(items[k])) continue;
     var s = statusItem(items[k]);
     if (!s.ok) return '"' + items[k].nama + '" baru terbagi ' + rapikan(s.terbagi) + ' dari ' + rapikan(s.qty) + ' porsi. Lengkapi di tab Bagi.';
+    //jika item belum terbagi sesuai jumlah porsi, kembalikan pesan error
   }
-  var angka = ['pajak', 'service', 'diskon', 'ongkir'];
+
+  var angka = ['pajak', 'service', 'diskon', 'ongkir']; 
+  //daftar id input yang harus dicek
+
   for (var a = 0; a < angka.length; a++) {
     if (keAngka(document.getElementById(angka[a]).value) < 0) return 'Pengaturan ' + angka[a] + ' tidak boleh negatif.';
+    //jika nilai input negatif, kembalikan pesan error
   }
   return '';
 }
